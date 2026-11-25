@@ -1,4 +1,4 @@
-// Default coding layout: two side-by-side panes, 2/3 + 1/3.
+// Default coding layout.
 //
 // Launch with:   zellij --layout coding
 // Set as default in config.kdl:  default_layout "coding"
@@ -8,15 +8,18 @@
 // zellij shows the current input mode (e.g. "Ctrl + <g> UNLOCK" while locked).
 // Without it, locked mode is invisible and Ctrl-q silently does nothing.
 
-layout {
+layout hide_floating_panes=true {
     pane size=1 borderless=true {
         plugin location="zellij:tab-bar"
     }
     pane split_direction="vertical" {
-        pane name="editor" size="67%" command="hx" start_suspended=true
-        pane name="shell" size="33%"
+        pane command="hx" start_suspended=true
+        pane command="lw" start_suspended=true size=85
     }
     pane size=1 borderless=true {
         plugin location="zellij:status-bar"
+    }
+    floating_panes {
+        pane y=1 width=100 height="100%"
     }
 }

@@ -30,14 +30,14 @@ keybinds {
     // Navigation and in every mode, including `locked`.
     shared {
         bind "Alt f" { ToggleFloatingPanes; }
-        bind "Alt h" { MoveFocus "Up"; }
-        bind "Alt j" { FocusNextPane; }
-        bind "Alt k" { FocusPreviousPane; }
-        bind "Alt l" { MoveFocus "Down"; }
+        bind "Alt j" { FocusNextPane; MoveFocus "Down"; }
+        bind "Alt k" { FocusPreviousPane; MoveFocus "Up"; }
         bind "Alt n" { NewPane; }
     }
 }
 
 // Use the coding layout by default.
 default_layout "coding"
+
+// Just quit on quit action, don't prompt.
 on_quit "quit"
